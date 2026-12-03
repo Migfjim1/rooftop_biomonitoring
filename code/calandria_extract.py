@@ -51,7 +51,7 @@ def main():
                 blue=True,
                 green=True,
                 shape="circle",
-                center="1040,760",
+                center="1044,760",
                 radius=760,
                 angles="-180,180",
                 output=str(full_output),
