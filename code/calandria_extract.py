@@ -28,7 +28,7 @@ def main():
                     blue=True,
                     green=True,
                     shape="circle",
-                    center="1040,760",
+                    center="1044,760",
                     radius=760,
                     angles=f"{angle},{angle + 1}",
                     output=str(angle_output),
