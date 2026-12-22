@@ -1,0 +1,408 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={analysis\_brainstorm},
+  pdfauthor={Mikko Jimenez},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{analysis\_brainstorm}
+\author{Mikko Jimenez}
+\date{2026-12-22}
+
+\begin{document}
+\maketitle
+
+Bridget - I drafted this vignette to walk through an example analysis
+using generalized linear models (GLMs) and generalized additive models
+(GAMs). The goal here isn't to stick to this specific model structure,
+but just to give you a sense for how you might think about setting
+things up, syntax, etc.
+
+I'll start with a GLM, then move into GAMs. Lastly, I'll provide a few
+other resources that might help as you try some different things out.
+
+I adapted a lot of below using a script from a previous project with
+similar variables. I'm gonna use these as placeholders, knowing that
+you'll ultimately swap stuff in as needed:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Response\_variable:} - this is the bird/bat behavior we're
+  interested in. For initial models, sounds like it'll be bat
+  vocalization activity.
+\item
+  \textbf{light\_predictor:} - data from callandria, may be brightness,
+  direction, for all lights, broken up into RGB, etc. you'll prob have a
+  few lighting predictors you want to try
+\item
+  \textbf{moonlightModel:} - measure of moon illuminance, for this
+  project probably the moon phase data calculated through the callandria
+\item
+  \textbf{cloud\_cover:} - measure of cloud cover, for this project
+  probably the moon phase data calculated through the callandria
+\item
+  \textbf{timeAfterSunset:} - bird/bat activity will be tied to time of
+  night, so we'll want to include this as a control variable.
+\item
+  \textbf{timeChunkDate:} - this might not matter for the timescale
+  we're currently looking at (bc so few dates), but bird/bat activity
+  also highly seasonal so will want to control for this as well.
+\end{itemize}
+
+\subsection{2. Load packages and data}\label{load-packages-and-data}
+
+First, load the necessary packages and read in the dataset.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# I think these are the packages you\textquotesingle{}ll need}
+\FunctionTok{library}\NormalTok{(mgcv)       }
+\FunctionTok{library}\NormalTok{(stats)      }
+\FunctionTok{library}\NormalTok{(grDevices)  }
+\FunctionTok{library}\NormalTok{(graphics)   }
+\FunctionTok{library}\NormalTok{(utils)     }
+
+
+\CommentTok{\# read in your df}
+\NormalTok{analysis\_df }\OtherTok{\textless{}{-}} \FunctionTok{readRDS}\NormalTok{(}\CommentTok{\#INSERT FILE PATH TO ANALYSIS DF HERE)}
+\end{Highlighting}
+\end{Shaded}
+
+A few things to check before moving forward:
+
+\begin{itemize}
+\tightlist
+\item
+  Categorical predictors should be factors.
+\item
+  Continuous predictors should be numeric.
+\item
+  Grouping variables should be appropriately formatted for the intended
+  model.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# i like to check these just to make sure things look right}
+\FunctionTok{str}\NormalTok{(analysis\_df)}
+\FunctionTok{head}\NormalTok{(analysis\_df)}
+
+\CommentTok{\# if needed, reformat (e.g. below)}
+\CommentTok{\# analysis\_df$color \textless{}{-} as.factor(analysis\_df$color)}
+\CommentTok{\# analysis\_df$moonlightModel \textless{}{-} as.factor(analysis\_df$moonlightModel)}
+\CommentTok{\# analysis\_df$timeChunkDate \textless{}{-} as.factor(analysis\_df$timeChunkDate)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{GLMs}\label{glms}
+
+A GLM allows us to model a response variable as a function of one or
+more explanatory variables. We use GLMs because, Unlike ordinary linear
+regression, GLMs can accommodate different response distributions and
+link functions.
+
+I think you said you're pretty familiar with the lm syntax, this is how
+I'd expect to fit the data we're working with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# fit}
+\NormalTok{mod\_glm }\OtherTok{\textless{}{-}} \FunctionTok{glm}\NormalTok{(}
+\NormalTok{  Response\_variable }\SpecialCharTok{\textasciitilde{}}\NormalTok{ light\_predictor }\SpecialCharTok{+}
+\NormalTok{    moonlightModel }\SpecialCharTok{+}\NormalTok{ cloud\_cover }\SpecialCharTok{+}
+\NormalTok{    timeAfterSunset }\SpecialCharTok{+}\NormalTok{ timeChunkDate,}
+  \AttributeTok{family =} \FunctionTok{gaussian}\NormalTok{(}\AttributeTok{link =} \StringTok{"identity"}\NormalTok{),}
+  \AttributeTok{data =}\NormalTok{ analysis\_df}
+\NormalTok{)}
+
+\CommentTok{\# view model summary}
+\FunctionTok{summary}\NormalTok{(mod\_glm)}
+\end{Highlighting}
+\end{Shaded}
+
+To explain a bit (I think you understand this, but just for clarity),
+our main goal is to understand how our response (bat vocalization) is
+predicted by lighting conditions. But we also know that things like moon
+illumination, cloud cover, and date/time influence that behavior.
+
+Importantly, in this initial model, all continuous predictors are
+assumed to have linear relationships with the expected response on the
+link scale. The family = gaussian\ldots{} assumes that the response is
+normally distributed around its expected value, and the identity link
+means that the model estimates relationships directly on the response
+scale.
+
+One thing we'll want to consider is which distribution family is most
+appropriate for our response variable. For example, if bat vocalization
+activity is expressed as counts (e.g., number of vocalizations per
+sampling interval), we may want to consider a Poisson distribution with
+a log link:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# fit}
+\NormalTok{mod\_glm }\OtherTok{\textless{}{-}} \FunctionTok{glm}\NormalTok{(}
+\NormalTok{  Response\_variable }\SpecialCharTok{\textasciitilde{}}\NormalTok{ light\_predictor }\SpecialCharTok{+}
+\NormalTok{    moonlightModel }\SpecialCharTok{+}\NormalTok{ cloud\_cover }\SpecialCharTok{+}
+\NormalTok{    timeAfterSunset }\SpecialCharTok{+}\NormalTok{ timeChunkDate,}
+  \AttributeTok{family =} \FunctionTok{poisson}\NormalTok{(}\AttributeTok{link =} \StringTok{"log"}\NormalTok{),}
+  \AttributeTok{data =}\NormalTok{ analysis\_df}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+This is probably easiest to discuss together, but for now try both and
+we can discuss when I'm back.
+
+\subsubsection{Examine model
+diagnostics}\label{examine-model-diagnostics}
+
+The model summary provides coefficient estimates, standard errors, test
+statistics, and p-values. These can help us evaluate the direction,
+magnitude, and statistical evidence for associations between the
+predictors and response. You'll need to assess whether the model
+adequately describes the data and whether the assumptions associated
+with the chosen distribution and model structure are reasonable.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# view model summary}
+\FunctionTok{summary}\NormalTok{(mod\_glm)}
+
+\CommentTok{\# Diagnostic plots}
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+\FunctionTok{plot}\NormalTok{(mod\_glm)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{GAMs}\label{gams}
+
+GLMs are a good starting point. They are useful when we have a
+expectation that the relationships between predictors and the response
+are linear on the link scale. But if we suspect that some relationships
+may be non-linear (e.g.~bird activity peaking in the middle of the night
+as a `curve'), GAMs can help capture those relationships better.
+
+A generalized additive model (GAM) provides a way to account for these
+potentially nonlinear relationships by using smooth functions of
+continuous predictors. Rather than specifying a linear relationship, it
+allows the relationship to be estimated from the data.
+
+I'm not sure if there are other ways to do this, but I've always used
+the mgcv package:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# fit}
+\NormalTok{mod\_gam }\OtherTok{\textless{}{-}} \FunctionTok{gam}\NormalTok{(}
+\NormalTok{  Response\_variable }\SpecialCharTok{\textasciitilde{}}\NormalTok{ light\_predictor }\SpecialCharTok{+}\NormalTok{ moonlightModel }\SpecialCharTok{+}\NormalTok{ cloud\_cover }\SpecialCharTok{+}
+      \FunctionTok{s}\NormalTok{(timeAfterSunset, }\AttributeTok{k =} \DecValTok{3}\NormalTok{) }\SpecialCharTok{+} \FunctionTok{s}\NormalTok{(timeChunkDate, }\AttributeTok{bs =} \StringTok{"re"}\NormalTok{),}
+  \AttributeTok{data =}\NormalTok{ analysis\_df}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+A few important differences between this model and the GLM:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Smooth term: \texttt{s(timeAfterSunset,\ k\ =\ 3)}
+\end{enumerate}
+
+The \texttt{s()} function tells the model to estimate a smooth
+relationship between \texttt{timeAfterSunset} and the response.
+
+The \texttt{k\ =\ 3} argument sets the basis dimension, which limits the
+complexity of the smooth. It is important to note that \texttt{k} is not
+necessarily the number of degrees of freedom ultimately used by the
+smooth. The model estimates the effective degrees of freedom based on
+the data and penalization. So if k is really high, it can be a really
+squiggly line.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Random effect: \texttt{s(timeChunkDate,\ bs\ =\ "re")}
+\end{enumerate}
+
+This term incorporates \texttt{timeChunkDate} as a random effect. The
+\texttt{bs\ =\ "re"} argument specifies a random-effect smooth, allowing
+the model to account for variation among observations associated with
+the seasonality of bird/bat activity. This helps account for potential
+non-independence or unexplained variation associated with these groups.
+The other predictors (cloud/moon) are included as parametric terms,
+similar to their treatment in the GLM.
+
+\subsubsection{looking at GAM
+diagnostics}\label{looking-at-gam-diagnostics}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# View model summary}
+\FunctionTok{summary}\NormalTok{(mod\_gam)}
+
+\CommentTok{\# Set plotting layout}
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+
+\CommentTok{\# Check GAM diagnostics}
+\FunctionTok{gam.check}\NormalTok{(mod\_gam)}
+
+\CommentTok{\# Model summary}
+\FunctionTok{summary}\NormalTok{(mod\_gam)}
+
+\CommentTok{\# Plot estimated smooths}
+\FunctionTok{plot}\NormalTok{(mod\_gam)}
+\end{Highlighting}
+\end{Shaded}
+
+The \texttt{gam.check()} function provides diagnostic information,
+including residual checks and an assessment of whether the basis
+dimensions (\texttt{k}) may be adequate. The model summary provides
+information about both the parametric terms and smooth terms.
+
+For smooth terms, pay particular attention to: - \textbf{edf (effective
+degrees of freedom):} Provides an indication of the complexity of the
+estimated smooth. Values near 1 suggest an approximately linear
+relationship. - \textbf{F-statistic or test statistic:} Provides
+information about the evidence for the smooth term. - \textbf{p-value:}
+Provides evidence against the null hypothesis that the smooth is
+effectively zero.
+
+The \texttt{plot()} function visualizes the estimated smooth
+relationships, making it easier to identify patterns that may not be
+apparent from the model coefficients alone.
+
+\subsection{GLM vs GAM}\label{glm-vs-gam}
+
+I'm not advocating for using one approach over the other. We'll
+ultimately want to weigh thing slike: - The underlying research question
+and expected relationships - Patterns observed in the data - Model
+diagnostics - Model fit and predictive performance - The
+interpretability of the resulting model
+
+If the GAM suggests that the smooth relationship is approximately
+linear, a GLM may provide a simpler and more interpretable description
+of the relationship. If the GAM identifies meaningful nonlinear
+patterns, the GAM may better represent the relationship between the
+predictor and response.
+
+I'm mostly providing both here as a starting point, for us to discuss
+when you're back.
+
+\subsection{Other resources:}\label{other-resources}
+
+I based a lot of this\^{} on other vignettes that helped teach me. Some
+helpful links may be:
+
+glms - \url{https://rpubs.com/SachinthaMohotti/594866} -
+\url{https://statmath.wu.ac.at/courses/heather_turner/glmCourse_001.pdf}
+
+gams -
+\url{https://r.qcbs.ca/workshop08/book-en/introduction-to-gams.html} -
+\url{https://cran.r-project.org/web/packages/stgam/vignettes/stgam_intro_chaco.html}
+
+\end{document}

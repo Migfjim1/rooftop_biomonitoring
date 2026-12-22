@@ -1,0 +1,202 @@
+---
+title: "analysis_brainstorm"
+author: "Mikko Jimenez"
+date: "2026-12-22"
+output:
+  html_document: default
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+Bridget - I drafted this vignette to walk through an example analysis using generalized linear models (GLMs) and generalized additive models (GAMs). The goal here isn't to stick to this specific model structure, but just to give you a sense for how you might think about setting things up, syntax, etc.
+
+I'll start with a GLM, then move into GAMs. Lastly, I'll provide a few other resources that might help as you try some different things out. 
+
+I adapted a lot of below using a script from a previous project with similar variables. I'm gonna use these as placeholders, knowing that you'll ultimately swap stuff in as needed:
+
+- **Response_variable:** - this is the bird/bat behavior we're interested in. For initial models, sounds like it'll be bat vocalization activity.
+- **light_predictor:** - data from callandria, may be brightness, direction, for all lights, broken up into RGB, etc. you'll prob have a few lighting predictors you want to try
+- **moonlightModel:** - measure of moon illuminance, for this project probably the moon phase data calculated through the callandria
+- **cloud_cover:** - measure of cloud cover, for this project probably the moon phase data calculated through the callandria
+- **timeAfterSunset:** - bird/bat activity will be tied to time of night, so we'll want to include this as a control variable.
+- **timeChunkDate:** - this might not matter for the timescale we're currently looking at (bc so few dates), but bird/bat activity also highly seasonal so will want to control for this as well.
+
+## 2. Load packages and data
+
+First, load the necessary packages and read in the dataset.
+
+```{r,  eval=FALSE}
+# I think these are the packages you'll need
+library(mgcv)       
+library(stats)      
+library(grDevices)  
+library(graphics)   
+library(utils)     
+
+
+# read in your df
+analysis_df <- readRDS(#INSERT FILE PATH TO ANALYSIS DF HERE)
+```
+
+A few things to check before moving forward:
+
+- Categorical predictors should be factors.
+- Continuous predictors should be numeric.
+- Grouping variables should be appropriately formatted for the intended model.
+
+```{r, eval=FALSE}
+# i like to check these just to make sure things look right
+str(analysis_df)
+head(analysis_df)
+
+# if needed, reformat (e.g. below)
+# analysis_df$color <- as.factor(analysis_df$color)
+# analysis_df$moonlightModel <- as.factor(analysis_df$moonlightModel)
+# analysis_df$timeChunkDate <- as.factor(analysis_df$timeChunkDate)
+```
+
+
+## GLMs
+
+A GLM allows us to model a response variable as a function of one or more explanatory variables. We use GLMs because, Unlike ordinary linear regression, GLMs can accommodate different response distributions and link functions.
+
+I think you said you're pretty familiar with the lm syntax, this is how I'd expect to fit the data we're working with:
+
+```{r, eval=FALSE}
+# fit
+mod_glm <- glm(
+  Response_variable ~ light_predictor +
+    moonlightModel + cloud_cover +
+    timeAfterSunset + timeChunkDate,
+  family = gaussian(link = "identity"),
+  data = analysis_df
+)
+
+# view model summary
+summary(mod_glm)
+```
+
+To explain a bit (I think you understand this, but just for clarity), our main goal is to understand how our response (bat vocalization) is predicted by lighting conditions. But we also know that things like moon illumination, cloud cover, and date/time influence that behavior.
+
+Importantly, in this initial model, all continuous predictors are assumed to have linear relationships with the expected response on the link scale. The family = gaussian... assumes that the response is normally distributed around its expected value, and the identity link means that the model estimates relationships directly on the response scale.
+
+One thing we'll want to consider is which distribution family is most appropriate for our response variable. For example, if bat vocalization activity is expressed as counts (e.g., number of vocalizations per sampling interval), we may want to consider a Poisson distribution with a log link:
+
+```{r, eval=FALSE}
+# fit
+mod_glm <- glm(
+  Response_variable ~ light_predictor +
+    moonlightModel + cloud_cover +
+    timeAfterSunset + timeChunkDate,
+  family = poisson(link = "log"),
+  data = analysis_df
+)
+
+```
+
+This is probably easiest to discuss together, but for now try both and we can discuss when I'm back. 
+
+### Examine model diagnostics
+
+The model summary provides coefficient estimates, standard errors, test statistics, and p-values. These can help us evaluate the direction, magnitude, and statistical evidence for associations between the predictors and response. You'll need to assess whether the model adequately describes the data and whether the assumptions associated with the chosen distribution and model structure are reasonable.
+
+```{r, eval=FALSE}
+# view model summary
+summary(mod_glm)
+
+# Diagnostic plots
+par(mfrow = c(2, 2))
+plot(mod_glm)
+```
+
+## GAMs
+
+GLMs are a good starting point. They are useful when we have a expectation that the relationships between predictors and the response are linear on the link scale. But if we suspect that some relationships may be non-linear (e.g. bird activity peaking in the middle of the night as a 'curve'), GAMs can help capture those relationships better.
+
+A generalized additive model (GAM) provides a way to account for these potentially nonlinear relationships by using smooth functions of continuous predictors. Rather than specifying a linear relationship, it allows the relationship to be estimated from the data.
+
+I'm not sure if there are other ways to do this, but I've always used the mgcv package:
+
+```{r, eval=FALSE}
+# fit
+mod_gam <- gam(
+  Response_variable ~ light_predictor + moonlightModel + cloud_cover +
+      s(timeAfterSunset, k = 3) + s(timeChunkDate, bs = "re"),
+  data = analysis_df
+)
+```
+
+
+A few important differences between this model and the GLM:
+
+1. Smooth term: `s(timeAfterSunset, k = 3)`
+
+The `s()` function tells the model to estimate a smooth relationship between `timeAfterSunset` and the response.
+
+The `k = 3` argument sets the basis dimension, which limits the complexity of the smooth. It is important to note that `k` is not necessarily the number of degrees of freedom ultimately used by the smooth. The model estimates the effective degrees of freedom based on the data and penalization. So if k is really high, it can be a really squiggly line.
+
+
+2. Random effect: `s(timeChunkDate, bs = "re")`
+
+This term incorporates `timeChunkDate` as a random effect. The `bs = "re"` argument specifies a random-effect smooth, allowing the model to account for variation among observations associated with the seasonality of bird/bat activity. This helps account for potential non-independence or unexplained variation associated with these groups. The other predictors (cloud/moon) are included as parametric terms, similar to their treatment in the GLM.
+
+### looking at GAM diagnostics
+
+```{r, eval=FALSE}
+# View model summary
+summary(mod_gam)
+
+# Set plotting layout
+par(mfrow = c(2, 2))
+
+# Check GAM diagnostics
+gam.check(mod_gam)
+
+# Model summary
+summary(mod_gam)
+
+# Plot estimated smooths
+plot(mod_gam)
+```
+
+The `gam.check()` function provides diagnostic information, including residual checks and an assessment of whether the basis dimensions (`k`) may be adequate. The model summary provides information about both the parametric terms and smooth terms.
+
+For smooth terms, pay particular attention to:
+- **edf (effective degrees of freedom):** Provides an indication of the complexity of the estimated smooth. Values near 1 suggest an approximately linear relationship.
+- **F-statistic or test statistic:** Provides information about the evidence for the smooth term.
+- **p-value:** Provides evidence against the null hypothesis that the smooth is effectively zero.
+
+The `plot()` function visualizes the estimated smooth relationships, making it easier to identify patterns that may not be apparent from the model coefficients alone.
+
+## GLM vs GAM
+
+I'm not advocating for using one approach over the other. We'll ultimately want to weigh thing slike:
+- The underlying research question and expected relationships
+- Patterns observed in the data
+- Model diagnostics
+- Model fit and predictive performance
+- The interpretability of the resulting model
+
+If the GAM suggests that the smooth relationship is approximately linear, a GLM may provide a simpler and more interpretable description of the relationship. If the GAM identifies meaningful nonlinear patterns, the GAM may better represent the relationship between the predictor and response.
+
+I'm mostly providing both here as a starting point, for us to discuss when you're back. 
+
+## Other resources:
+
+I based a lot of this^ on other vignettes that helped teach me. Some helpful links may be:
+
+glms
+- https://rpubs.com/SachinthaMohotti/594866
+- https://statmath.wu.ac.at/courses/heather_turner/glmCourse_001.pdf
+
+gams
+- https://r.qcbs.ca/workshop08/book-en/introduction-to-gams.html
+- https://cran.r-project.org/web/packages/stgam/vignettes/stgam_intro_chaco.html
+
+
+
+
